@@ -24,3 +24,24 @@ export function fetchHotels() {
 export function fetchPromotions() {
   return fetchData("/promotions");
 }
+
+//The function creates promotions
+export async function createPromotion(promotion) {
+  const response = await fetch(`${API_BASE_URL}/promotions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(promotion)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(
+      result.message || "Unable to create promotional offer"
+    );
+  }
+
+  return result.data;
+}

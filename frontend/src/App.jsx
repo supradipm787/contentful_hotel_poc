@@ -4,6 +4,7 @@ import { fetchHotels, fetchPromotions } from "./services/api";
 
 import HotelCard from "./components/HotelCard";
 import OfferCard from "./components/OfferCard";
+import PromotionForm from "./components/PromotionForm";
 
 import "./App.css";
 
@@ -13,6 +14,13 @@ function App() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+   async function handlePromotionCreated() {
+    const updatedPromotions = await fetchPromotions();
+    setPromotions(updatedPromotions);
+  }
+
+  
 
   useEffect(() => {
     async function loadContent() {
@@ -74,6 +82,8 @@ function App() {
           </div>
         </section>
 
+        
+
         <section className="promotions-section">
           <h2>Exclusive Promotions</h2>
 
@@ -89,6 +99,13 @@ function App() {
               <p>No promotions available.</p>
             )}
           </div>
+        </section>
+
+       {/* Adding section to create promotions */}
+        <section className="promotion-management">
+          <PromotionForm
+            onPromotionCreated={handlePromotionCreated}
+          />
         </section>
 
       </main>
